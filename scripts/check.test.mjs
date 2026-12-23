@@ -445,6 +445,20 @@ test('a tool arg in {{ }} and chart.data from as a path pass', () => {
   assert.equal(chart.status, 0, chart.out);
 });
 
+// --- the slot a scraped page goes to ---------------------------------------------------------
+
+test('a scrape.page step needs a slot of type object', () => {
+  const scrape = (slot) => beforeIndex((m) => {
+    m.slots.properties.careers = slot;
+    m.recipe.push({ id: 'careers', kind: 'tool', tool: 'scrape.page', args: { url: 'https://{{ account.domain }}/careers' }, to: 'data.careers' });
+  });
+  const ok = checkLibrary(() => {}, scrape({ type: 'object' }));
+  assert.equal(ok.status, 0, ok.out);
+  const bad = checkLibrary(() => {}, scrape({ type: 'string', maxLength: 6000 }));
+  assert.equal(bad.status, 1, bad.out);
+  assert.match(bad.out, /\(careers\): scrape\.page returns an object [^\n]*, but slot "careers" is type string, so the step fails/);
+});
+
 // --- account.signals on the page -------------------------------------------------------------
 
 const editFile = (name, find, replace) => (bundle) => {

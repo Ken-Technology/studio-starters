@@ -622,6 +622,11 @@ function checkBundle(slug, indexEntry) {
       if (/^knowledge\./.test(String(ref)) && !/^knowledge\.(stable|scoped)$/.test(ref)) warn('studio.json', `${where}: "${ref}" is not Knowledge; it holds only knowledge.stable and knowledge.scoped, so extract fields with a prompt over them`);
     }
     if (step.kind === 'tool' && !TOOLS.includes(step.tool)) err('studio.json', `${where}: tool must be one of ${TOOLS.join(', ')}`);
+    // scrape.page answers with an object; Kenso fails the step, and the slot stays empty, when the slot is any other type.
+    if (step.tool === 'scrape.page') {
+      const s = slotOf(String(step.to));
+      if (props[s] && props[s].type !== 'object') err('studio.json', `${where}: scrape.page returns an object {url, title, description, markdown}, but slot "${s}" is type ${props[s].type}, so the step fails and the slot stays empty; make it type object`);
+    }
     // A tool gets a value only from an arg that is exactly one output tag (ken-backend StudioRecipeText.TryPassThrough);
     // a bare path reaches it as that text. chart.data's from is the one arg that takes a path.
     if (step.kind === 'tool') {

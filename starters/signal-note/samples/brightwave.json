@@ -67,7 +67,11 @@
         "source_url": "https://www.linkedin.example/in/leo-marsh"
       }
     ],
-    "careers": "## Open roles\n\nDispatch coordinator, Chicago (4 openings)\nDispatch coordinator, Dallas (2 openings)\nRegional account manager, Chicago\nWarehouse supervisor, Dallas",
+    "careers": {
+      "url": "https://brightwave.example/careers",
+      "title": "Careers at Brightwave",
+      "markdown": "## Open roles\n\nDispatch coordinator, Chicago (4 openings)\nDispatch coordinator, Dallas (2 openings)\nRegional account manager, Chicago\nWarehouse supervisor, Dallas"
+    },
     "signals": [
       {
         "kind": "hiring",

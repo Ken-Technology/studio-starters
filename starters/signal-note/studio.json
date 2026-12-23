@@ -124,7 +124,7 @@
     {
       "id": "signals",
       "kind": "prompt",
-      "model": "good",
+      "model": "cheap",
       "inputs": [
         "account.name",
         "account.domain",

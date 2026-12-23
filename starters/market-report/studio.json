@@ -706,7 +706,7 @@
     {
       "id": "report",
       "kind": "prompt",
-      "model": "strong",
+      "model": "cheap",
       "requires": [
         "data.total",
         "data.segments",

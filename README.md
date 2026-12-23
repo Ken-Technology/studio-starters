@@ -194,8 +194,8 @@ The recipe fills `data.*` for one account. Steps run in order, and each one writ
 |---|---|---|
 | `bind` | `from`, `to` | Copies `account.*`, `person.*`, `account.dossier.*`, `role.*`, `knowledge.stable`, `knowledge.scoped` or `defaults.*` into a slot |
 | `tool` | `tool`, `args`, `to` | `ken_search.people`, `ken_search.companies`, `ken_search.count`, `enrich.email`, `scrape.page`, `ken.copy`, `chart.data` |
-| `prompt` | `prompt`, `inputs`, `to`, `model` | An LLM writes one or more slots; the output is checked against the slot schema. `model` defaults to `cheap` |
-| `grade` | `rubric`, `on`, `retries`, `pass_score`, `checks` | A judge scores slots; it retries the steps that wrote them, then marks the page "Needs review". `checks` run first and fail a hit without calling the judge |
+| `prompt` | `prompt`, `inputs`, `to`, `model` | An LLM writes one or more slots; the output is checked against the slot schema. `model` defaults to `cheap`; `check.mjs` lists the names Kenso accepts and rejects any other |
+| `grade` | `rubric`, `on`, `retries`, `pass_score`, `checks`, `model` | A judge scores slots; it retries the steps that wrote them, then marks the page "Needs review". `checks` run first and fail a hit without calling the judge |
 | `webhook` | `url`, `headers`, `to`, `timeout_s` | POSTs `{account, person, data}` to your HTTPS endpoint and takes JSON back. Kenso signs every request |
 | `dataset` | `dataset`, `where`, `limit`, `to` | Picks rows from a CSV uploaded to the template. `where` is `[{column, op: eq\|in\|between, value}]`; `value` may be a Kenso variable |
 

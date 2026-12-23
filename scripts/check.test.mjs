@@ -459,6 +459,22 @@ test('a scrape.page step needs a slot of type object', () => {
   assert.match(bad.out, /\(careers\): scrape\.page returns an object [^\n]*, but slot "careers" is type string, so the step fails/);
 });
 
+// --- the model a step names ------------------------------------------------------------------
+
+test('a prompt or grade step with a model Kenso does not accept fails', () => {
+  const steps = (model) => beforeIndex((m) => {
+    m.slots.properties.note = { type: 'string' };
+    m.recipe.push({ id: 'write', kind: 'prompt', model, prompt: 'Write one line about {{ account.name }}.', inputs: ['account.name'], to: 'data.note' });
+    m.recipe.push({ id: 'judge', kind: 'grade', model, rubric: 'Is it plain?', on: ['data.note'] });
+  });
+  const ok = checkLibrary(() => {}, steps('claude-sonnet-5.6'));
+  assert.equal(ok.status, 0, ok.out);
+  const bad = checkLibrary(() => {}, steps('strong'));
+  assert.equal(bad.status, 1, bad.out);
+  assert.match(bad.out, /\(write\): model "strong" is not one Kenso accepts/);
+  assert.match(bad.out, /\(judge\): model "strong" is not one Kenso accepts/);
+});
+
 // --- account.signals on the page -------------------------------------------------------------
 
 const editFile = (name, find, replace) => (bundle) => {

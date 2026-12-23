@@ -89,6 +89,7 @@
       "kind": "grade",
       "requires": ["data.headline", "data.meaning"],
       "on": ["data.headline", "data.meaning"],
+      "inputs": ["data.metric", "data.findings", "data.chart", "data.scope"],
       "retries": 1,
       "pass_score": 7,
       "rubric": "Grade the headline and the meaning text the way someone at the account reads them. 10 is a note a busy person reads once and trusts.\nScore these, 0 to 10 each:\n- grounded: every number and claim appears in data.metric, data.findings, data.chart or data.scope. Quote any that does not.\n- specific: it is about this account's site and business, and could not be pasted onto another company.\n- useful: it says which finding to fix first and why.\n- plain: short sentences a person would say out loud, with no jargon or marketing adjectives.\nAutomatic fail: an em dash or en dash, the words \"reverse demo\" or \"demo\", an email address or phone number, a price, a promised outcome, or a number that is not in the inputs.\nPass when the overall score is 7 or higher and no check is 5 or lower. On a fail, name the check and quote the phrase to change."

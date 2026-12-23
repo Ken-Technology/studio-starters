@@ -135,6 +135,7 @@
       "id": "grade_note",
       "kind": "grade",
       "on": ["data.note"],
+      "inputs": ["data.notes", "data.facts", "data.agenda", "data.plan", "data.resources"],
       "retries": 1,
       "pass_score": 7.5,
       "checks": {

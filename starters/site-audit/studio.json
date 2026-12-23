@@ -110,6 +110,7 @@
       "id": "grade",
       "kind": "grade",
       "on": ["data.rewrites"],
+      "inputs": ["data.site", "data.about"],
       "retries": 2,
       "pass_score": 7,
       "checks": {
@@ -117,7 +118,9 @@
         "no_placeholders": true,
         "no_prices": true,
         "no_dashes": true,
-        "skip": ["kind", "where", "before", "grade"]
+        "skip": ["kind", "where", "before", "grade"],
+        "quotes": ["before"],
+        "numbers": ["after"]
       },
       "rubric": "Grade the two rewrites in data.rewrites the way {{ account.name }}'s team would read them. 10 is a rewrite they could paste onto their site today.\nScore each rewrite 0 to 10 on:\n- verbatim: before is copied word for word from data.site. A paraphrase, a summary or a changed word scores 0.\n- specific: after names what {{ account.name }} does, who it is for, where, or what happens next, from facts on their pages. It could not sit on a competitor's site unchanged.\n- clearer: after is shorter than before, or the same length and easier to understand in one read. The button is 2 to 6 words.\n- plain: no hype words, no exclamation marks, nothing a person would not say out loud.\n- why: says what the visitor gets, not what the writer did.\nAutomatic fail for that rewrite: an em dash or en dash, an email address or phone number, or a customer, number or result that is not on their pages.\nThe overall score is the lowest rewrite's average. Pass at 7 or higher with no automatic fail. On a fail, name the rewrite by its where, name the check, and quote the words to change."
     }

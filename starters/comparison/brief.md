@@ -13,7 +13,7 @@ Book 20 minutes to go through the rows that do not hold for their setup.
 4. Book a call - the booking button and the sender's signature
 ## Variables and sources
 - `data.catalog`: dataset `comparison`, every row, up to 100; columns `competitor`, `clues`, `criterion`, `us`, `them`, `better_fit`, `note`
-- `data.site`: `scrape.page` on `https://{{ account.domain }}`, markdown, up to 12000 characters
+- `data.site`: `scrape.page` on `https://{{ account.domain }}`, markdown, up to 12000 characters, read fresh from the site
 - `data.current_tool`, `data.evidence`: Ken writes them (prompt step) from `data.catalog`, `data.site`, `account.industry`, `account.size_band` and `account.dossier.summary`; the tool is copied exactly from the CSV and the evidence has 0 to 3 lines from the site
 - `data.rows`: dataset `comparison`, rows where `competitor` equals `data.current_tool`, up to 12
 - `data.headline`, `data.intro`, `data.them_fit`, `data.us_fit`: Ken writes them (prompt step) from `data.rows`, `data.evidence`, `data.site` and `account.dossier.why_now`

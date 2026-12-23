@@ -2,6 +2,7 @@
 {%- assign font_head = brand.fonts.heading | default: 'Newsreader' -%}
 {%- assign font_body = brand.fonts.body | default: 'Libre Franklin' -%}
 {%- assign first = person.first_name | default: 'there' -%}
+{%- assign old_copy = false -%}{%- if data.site.captured_at or data.pricing.captured_at -%}{%- assign old_copy = true -%}{%- endif -%}
 {%- assign n_find = data.findings | size -%}
 {%- assign n_rw = data.rewrites | size -%}
 {%- assign n_steps = data.next_steps | size -%}
@@ -129,7 +130,7 @@ body{padding:2.5rem 1.5rem 4rem}
 
 <section data-section="findings" class="block">
 <h2>What I marked</h2>
-<p class="sub">Each line is quoted from your site as it reads today.</p>
+<p class="sub">Each line is quoted from your site{% unless old_copy %} as it reads today{% endunless %}.</p>
 {%- if n_find > 0 %}
 <ol class="notes">
 {%- for f in data.findings %}
@@ -155,7 +156,7 @@ body{padding:2.5rem 1.5rem 4rem}
 
 <section data-section="rewrites" class="block rewrites">
 <h2>Three rewrites</h2>
-<p class="sub">Your copy as it is now, then mine. Use them as they are or as a starting point.</p>
+<p class="sub">Your copy{% unless old_copy %} as it is now{% endunless %}, then mine. Use them as they are or as a starting point.</p>
 {%- if n_rw > 0 %}
 {%- for r in data.rewrites %}
 {%- assign wb = r.before | split: ' ' | size -%}
@@ -163,7 +164,7 @@ body{padding:2.5rem 1.5rem 4rem}
 <article class="rw">
 <h3>{{ r.where | escape }}</h3>
 <div>
-<p class="lbl">Now</p>
+<p class="lbl">{% if old_copy %}Before{% else %}Now{% endif %}</p>
 <p class="before"><del>{{ r.before | escape }}</del></p>
 </div>
 <div>

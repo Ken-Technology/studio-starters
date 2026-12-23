@@ -170,7 +170,7 @@ sup{font-size:.68em;line-height:0;color:var(--red);font-weight:700;margin-left:.
 
 <main class="pad">
   <section class="head ln" data-section="head">
-    <p class="mg">{% if latest %}{{ latest | date: '%B %Y' }}{% else %}This month{% endif %}</p>
+    <p class="mg">{% if latest %}{{ latest | date: '%B %Y' }}{% elsif data.careers.captured_at %}{% else %}This month{% endif %}</p>
     <div class="tx">
       <h1{% if title_size > 44 %} class="long"{% elsif title_size > 30 %} class="mid"{% endif %}>{{ title_text | escape }}</h1>
       <p class="to">For {% if person_full != '' %}{{ person_full | escape }}{% if person.title and person.title != '' %}, {{ person.title | escape }}{% endif %} at {% else %}the team at {% endif %}{{ account.name | escape }}</p>

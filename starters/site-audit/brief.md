@@ -10,13 +10,14 @@ Book 20 minutes to go through the rest of the site.
 1. Intro - the audit title with the domain, the one thing that most gets in a visitor's way, a short lead and a booking button
 2. Score - a conversion score out of 100 and six bars scored out of 10
 3. Findings - for each of the six criteria, the quote copied from their site, where it sits and what it costs a visitor
-4. Rewrites - two rewrites, the hero headline and the main button, each shown next to the current text
+4. Rewrites - two rewrites, the hero headline and the main button, each shown next to the line it replaces
 5. First screen - a sketch of the first screen with a note on the headline, subline, main button, navigation and proof row
 6. Top fixes - three fixes in order, each with what to change and how long it takes
 7. Booking - the closing note, the sender's signature and the booking button
 ## Variables and sources
-- `data.site`: `scrape.page` on `https://<account.domain>`, up to 12000 characters
-- `data.about`: `scrape.page` on `https://<account.domain>/about`, up to 6000 characters
+- `data.site`: `scrape.page` on `https://<account.domain>`, up to 12000 characters, read fresh from the site
+- `data.about`: `scrape.page` on `https://<account.domain>/about`, up to 6000 characters, read fresh from the site
+- When only an older copy of either page can be read, the page leaves out "today" and "now"
 - `data.headline`, `data.criteria`, `data.callouts`, `data.fixes`: Ken writes them (prompt step) from the homepage text, the About text, the industry, size band and dossier summary; six scored criteria with exact quotes
 - `data.rewrites`: Ken writes it (prompt step) from the site text and `data.criteria`
 - A grade step checks `data.rewrites` for banned words, dashes, placeholders and prices, with two retries

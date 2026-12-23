@@ -33,10 +33,12 @@ const STEP_FIELDS = {
   bind: { required: ['from', 'to'], optional: [] },
   tool: { required: ['tool', 'to'], optional: ['args', 'requires'] },
   prompt: { required: ['prompt', 'to'], optional: ['inputs', 'model', 'requires'] },
-  grade: { required: ['rubric', 'on'], optional: ['retries', 'pass_score', 'requires', 'checks'] },
+  grade: { required: ['rubric', 'on'], optional: ['retries', 'pass_score', 'model', 'requires', 'checks'] },
   webhook: { required: ['url', 'to'], optional: ['headers', 'timeout_s', 'requires'] },
   dataset: { required: ['dataset', 'to'], optional: ['where', 'limit', 'requires'] },
 };
+// The names a prompt or grade step's `model` may be (ken-backend StudioModels.Names); any other name fails the step when it runs.
+const MODELS = ['cheap', 'glm-5.3-flash', 'qwen3.7-flash', 'deepseek-v4-flash', 'kimi-k2.6', 'claude-sonnet-5.6', 'grok-4.7'];
 // A grade step's `checks` (ken-backend recipe-grade-checks): string rules Kenso runs on the graded slots before the judge.
 const GRADE_CHECKS = ['no_placeholders', 'no_dashes', 'no_prices', 'no_test_noun', 'no_real_emphasis', 'no_signoff'];
 const KIT = ['ken/cta', 'ken/chart', 'ken/booking', 'ken/form'];
@@ -622,6 +624,11 @@ function checkBundle(slug, indexEntry) {
       if (/^knowledge\./.test(String(ref)) && !/^knowledge\.(stable|scoped)$/.test(ref)) warn('studio.json', `${where}: "${ref}" is not Knowledge; it holds only knowledge.stable and knowledge.scoped, so extract fields with a prompt over them`);
     }
     if (step.kind === 'tool' && !TOOLS.includes(step.tool)) err('studio.json', `${where}: tool must be one of ${TOOLS.join(', ')}`);
+    // scrape.page answers with an object; Kenso fails the step, and the slot stays empty, when the slot is any other type.
+    if (step.tool === 'scrape.page') {
+      const s = slotOf(String(step.to));
+      if (props[s] && props[s].type !== 'object') err('studio.json', `${where}: scrape.page returns an object {url, title, description, markdown}, but slot "${s}" is type ${props[s].type}, so the step fails and the slot stays empty; make it type object`);
+    }
     // A tool gets a value only from an arg that is exactly one output tag (ken-backend StudioRecipeText.TryPassThrough);
     // a bare path reaches it as that text. chart.data's from is the one arg that takes a path.
     if (step.kind === 'tool') {
@@ -630,6 +637,7 @@ function checkBundle(slug, indexEntry) {
         if (VARIABLE_PATH.test(text)) err('studio.json', `${where}: args.${arg} is the bare path "${text.trim()}", which reaches the tool as that text; write "{{ ${text.trim()} }}" to pass its value`);
       }
     }
+    if (['prompt', 'grade'].includes(step.kind) && 'model' in step && !MODELS.includes(step.model)) err('studio.json', `${where}: model "${step.model}" is not one Kenso accepts, so the step fails; use one of ${MODELS.join(', ')}, or leave it out for cheap`);
     if (step.kind === 'prompt') {
       for (const input of step.inputs ?? []) {
         const s = slotOf(input);

@@ -15,7 +15,7 @@ Pick a time with the sender, or reply to the message the link came with.
 6. Sources - the source of every signal, with a link and the date
 ## Variables and sources
 - `data.raw_signals`: bind from `account.signals` (news, hiring and leader moves on the account)
-- `data.careers`: `scrape.page` on `https://<account.domain>/careers`, as markdown, up to 6000 characters
+- `data.careers`: `scrape.page` on `https://<account.domain>/careers`, as markdown, up to 6000 characters, read fresh from the site
 - `data.signals`: Ken writes it (prompt step) from the raw signals, the careers text, the dossier summary and why-now, the industry and size band; it picks the strongest one to three and never invents a fact
 - `data.note`: Ken writes it (prompt step) from `data.signals`; it says nothing needs an answer and offers to stop writing
 - A grade step checks `data.signals` and `data.note` for banned phrases, dashes, placeholders and prices, with one retry

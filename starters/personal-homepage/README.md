@@ -4,7 +4,7 @@ The sender's homepage rewritten for one account: a hero for their industry, thre
 
 ## How it fills
 
-1. `site` and `careers` (`tool scrape.page`): read the account's homepage and its `/careers` page into optional slots.
+1. `site` and `careers` (`tool scrape.page`): read the account's homepage and its `/careers` page fresh from the site into optional slots.
 2. `signals` and `product` (`bind`): news on the account and what the workspace sells, from `knowledge.product`.
 3. `write` (`prompt`): writes the hero, the noticed facts with their source URLs, the use cases, the rollout and the FAQ. It `requires` `data.site`, so with no site the link shows `fallback.liquid`.
 4. `peers` (`dataset`) and `peer_story` (`prompt`): pick the customer story closest to the account from your CSV and copy its numbers into the chart. With no matching row the story section hides, so the page needs no CSV to work.

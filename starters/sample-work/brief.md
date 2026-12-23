@@ -16,7 +16,7 @@ Book 20 minutes, or reply to the email the link came with.
 - `data.knowledge`: bind from `knowledge.stable` (what you sell and how you work)
 - `data.account_notes`: bind from `knowledge.scoped` (your notes on this account)
 - `data.dossier`, `data.why_now`, `data.signals`: bind from `account.dossier.summary`, `account.dossier.why_now` and `account.signals`
-- `data.site`: `scrape.page` on the account's homepage (`account.domain`), as markdown
+- `data.site`: `scrape.page` on the account's homepage (`account.domain`), as markdown, read fresh from the site; when only an older copy can be read, a rewrite's "before" line leaves out "now"
 - `data.headline`, `data.intro`, `data.kind`, `data.site_note`, `data.blocks`, `data.full_intro`, `data.full`, `data.closing`: Ken writes them (prompt step `piece`) from those six inputs plus the reader's name and title; a grade step checks all eight
 - `account.name`, `account.industry`, `person.first_name`, `person.last_name`, `person.title`, `sender.name`, `sender.title`, `brand.name`, `brand.logo_url`, `link.booking_url`
 - If Knowledge says nothing about what you sell, Ken makes no piece: the page shows what was looked at, the fallback headline and intro, and waits

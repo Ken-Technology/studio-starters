@@ -44,7 +44,7 @@
       "format": "page",
       "description": "Scrapes an account's site, lists what gets in a buyer's way, and rewrites three pieces of copy. A grader checks the rewrites before the page goes out.",
       "showcases": ["tool", "scrape.page", "prompt", "grade"],
-      "version": "1.0.4"
+      "version": "1.1.0"
     },
     {
       "slug": "event-invite",
@@ -94,7 +94,7 @@
         "scrape.page",
         "ken/cta"
       ],
-      "description": "A redesign of one account's homepage hero and one section, written from their own copy and shown next to what their page says today.",
+      "description": "A redesign of one account's homepage hero and one section, written from their own copy and shown next to the original.",
       "category": "partners",
       "tags": [
         "agency",
@@ -105,8 +105,8 @@
       ],
       "featured": false,
       "needs": [],
-      "version": "1.1.1",
-      "updatedAt": "2026-11-01",
+      "version": "1.2.0",
+      "updatedAt": "2026-12-23",
       "samples": [
         {
           "id": "marlow",
@@ -273,8 +273,8 @@
       "needs": [
         "dataset"
       ],
-      "version": "1.1.1",
-      "updatedAt": "2026-11-01",
+      "version": "1.2.0",
+      "updatedAt": "2026-12-23",
       "samples": [
         {
           "id": "cobble-hill",
@@ -619,8 +619,8 @@
       ],
       "featured": true,
       "needs": [],
-      "version": "1.1.1",
-      "updatedAt": "2026-11-01",
+      "version": "1.1.2",
+      "updatedAt": "2026-12-23",
       "samples": [
         {
           "id": "brightwave",
@@ -846,8 +846,8 @@
       ],
       "featured": true,
       "needs": [],
-      "version": "1.1.1",
-      "updatedAt": "2026-11-01",
+      "version": "1.2.0",
+      "updatedAt": "2026-12-23",
       "samples": [
         {
           "id": "brightwave",
@@ -1056,8 +1056,8 @@
       "needs": [
         "knowledge"
       ],
-      "version": "1.1.1",
-      "updatedAt": "2026-11-01",
+      "version": "1.2.0",
+      "updatedAt": "2026-12-23",
       "samples": [
         {
           "id": "harrowgate",
@@ -1101,8 +1101,8 @@
       ],
       "featured": true,
       "needs": [],
-      "version": "1.1.1",
-      "updatedAt": "2026-11-01",
+      "version": "1.2.1",
+      "updatedAt": "2026-12-23",
       "samples": [
         {
           "id": "brightwave",
@@ -1144,8 +1144,8 @@
       ],
       "featured": true,
       "needs": [],
-      "version": "1.1.1",
-      "updatedAt": "2026-11-01",
+      "version": "1.2.0",
+      "updatedAt": "2026-12-23",
       "samples": [
         {
           "id": "brightwave",
@@ -1186,8 +1186,8 @@
       "needs": [
         "dataset"
       ],
-      "version": "1.1.1",
-      "updatedAt": "2026-11-01",
+      "version": "1.2.0",
+      "updatedAt": "2026-12-23",
       "samples": [
         {
           "id": "alder-ridge",

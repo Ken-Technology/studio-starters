@@ -5,7 +5,7 @@ One page per account that puts your product next to the tool the account most li
 ## How it fills
 
 1. `catalog` (`dataset`): every row of your `comparison` dataset, up to 100, into `data.catalog`.
-2. `site` (`tool`, `scrape.page`): the account's home page as text, into `data.site`.
+2. `site` (`tool`, `scrape.page`): the account's home page as text, read fresh from the site, into `data.site`.
 3. `pick` (`prompt`): reads the distinct `competitor` values in the catalog and the `clues` column, looks for a tool the site names (careers page, integrations page, booking or signup widget, footer credit), and picks one. It writes `data.current_tool` (copied exactly from the CSV) and `data.evidence`, 0 to 3 lines that each point at something the site says. With nothing on the site, it picks by the clues and leaves the evidence empty, and the page says the tool is a guess.
 4. `rows` (`dataset`): the rows where `competitor` equals `data.current_tool`, up to 12, into `data.rows`. Only these rows reach the page.
 5. `write` (`prompt`): the headline, the intro and the two fit lines (when the current tool is the better choice, when you are), each built only from the rows and the inputs.

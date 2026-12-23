@@ -14,7 +14,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Nothing new at {{ account.name | escape }} this month</title>
+<title>No note on {{ account.name | escape }} yet</title>
 {%- if font_head == 'Zilla Slab' %}
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;700&display=swap">
 {%- else %}
@@ -59,9 +59,9 @@ a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 </header>
 <main class="pad">
   <section data-section="head">
-    <h1>Nothing new at {{ account.name | escape }} this month</h1>
+    <h1>No note on {{ account.name | escape }} yet</h1>
     <p>{{ greeting | escape }}</p>
-    <p>I write down what changed at a few companies I follow, and what it usually means. This month I found nothing at {{ account.name | escape }} that I could back up with a source, so I am not going to make something up.</p>
+    <p>I write down what changed at a few companies I follow, and what it usually means. I do not have anything on {{ account.name | escape }} yet that I can back up with a source, so I am not going to make something up.</p>
   </section>
   <section class="cta" data-section="cta">
     <p>If you would rather talk now, pick a time that suits you.</p>

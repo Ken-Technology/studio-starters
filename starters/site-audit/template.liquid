@@ -4,6 +4,7 @@
 {%- assign font_body = brand.fonts.body | default: 'Schibsted Grotesk' -%}
 {%- assign brand_name = brand.name | default: 'Northbeam' -%}
 {%- assign first = person.first_name | default: 'there' -%}
+{%- assign old_copy = false -%}{%- if data.site.captured_at or data.about.captured_at -%}{%- assign old_copy = true -%}{%- endif -%}
 {%- assign site = account.domain | default: account.name -%}
 {%- assign site_size = site | size -%}
 {%- assign fallback_headline = 'Website audit for ' | append: site -%}
@@ -249,7 +250,7 @@ blockquote cite{display:block;font:400 var(--step-small)/1.4 var(--fb);font-styl
 <section class="sec" data-section="findings">
   <div class="row">
     <h2>What I found</h2>
-    <p class="sub">Each quote is copied from {{ site | escape }} as it read when I scored it.</p>
+    <p class="sub">Each quote is copied from {{ site | escape }}{% unless old_copy %} as it read when I scored it{% endunless %}.</p>
   </div>
   {%- for c in data.criteria %}
   <article class="f row">
@@ -265,7 +266,7 @@ blockquote cite{display:block;font:400 var(--step-small)/1.4 var(--fb);font-styl
 <section class="sec rewrites" data-section="rewrites">
   <div class="row">
     <h2>Two rewrites</h2>
-    <p class="sub">Your copy as it reads now, then mine. Paste either as it is.</p>
+    <p class="sub">Your copy{% unless old_copy %} as it reads now{% endunless %}, then mine. Paste either as it is.</p>
   </div>
   {%- for rw in data.rewrites %}
   <article class="rw row">
@@ -273,10 +274,10 @@ blockquote cite{display:block;font:400 var(--step-small)/1.4 var(--fb);font-styl
     <div>
       <div class="pair">
       {%- if rw.kind == 'button' %}
-        <p class="now"><span class="lbl">Now</span><span class="btn-demo off">{{ rw.before | escape }}</span></p>
+        <p class="now"><span class="lbl">{% if old_copy %}Before{% else %}Now{% endif %}</span><span class="btn-demo off">{{ rw.before | escape }}</span></p>
         <p class="after"><span class="lbl">Rewrite</span><span class="btn-demo on">{{ rw.after | escape }}</span></p>
       {%- else %}
-        <p class="now"><span class="lbl">Now</span><del>{{ rw.before | escape }}</del></p>
+        <p class="now"><span class="lbl">{% if old_copy %}Before{% else %}Now{% endif %}</span><del>{{ rw.before | escape }}</del></p>
         <p class="after"><span class="lbl">Rewrite</span><mark>{{ rw.after | escape }}</mark></p>
       {%- endif %}
       </div>
@@ -364,7 +365,7 @@ blockquote cite{display:block;font:400 var(--step-small)/1.4 var(--fb);font-styl
   </div>
 </section>
 
-<footer class="foot"><p>Scored from the text of {{ site | escape }} when this page was built. Quotes are copied word for word. The score reads the words on the page, not speed, design or traffic, so it shows where a first-time visitor can get stuck, not how many do.</p></footer>
+<footer class="foot"><p>Scored from the text of {{ site | escape }}{% unless old_copy %} when this page was built{% endunless %}. Quotes are copied word for word. The score reads the words on the page, not speed, design or traffic, so it shows where a first-time visitor can get stuck, not how many do.</p></footer>
 
 </main>
 </body>

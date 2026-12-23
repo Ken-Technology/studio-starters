@@ -255,7 +255,7 @@ a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
         {%- endif %}
         {%- if b.before and b.before != '' %}
         <div class="rw">
-          <p class="before"><b>On your site now.</b> {{ b.before | escape }}</p>
+          <p class="before"><b>On your site{% unless data.site.captured_at %} now{% endunless %}.</b> {{ b.before | escape }}</p>
           <p class="after on"><b>Our version.</b> {{ b.after | escape }}</p>
         </div>
         {%- endif %}

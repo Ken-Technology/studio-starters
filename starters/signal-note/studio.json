@@ -117,7 +117,8 @@
       "args": {
         "url": "https://{{ account.domain }}/careers",
         "maxChars": 6000,
-        "mode": "markdown"
+        "mode": "markdown",
+        "fresh": true
       },
       "to": "data.careers"
     },

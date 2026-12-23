@@ -13,6 +13,7 @@
 {%- for p in data.story.chart -%}{%- if p.value > top -%}{%- assign top = p.value -%}{%- endif -%}{%- endfor -%}
 {%- assign has_story = false -%}
 {%- if data.story and data.story.chart and top > 0 -%}{%- assign has_story = true -%}{%- endif -%}
+{%- assign uses_label = 'Today at ' -%}{%- if data.site.captured_at or data.careers.captured_at -%}{%- assign uses_label = 'At ' -%}{%- endif -%}
 <!doctype html>
 <html lang="en">
 <head>
@@ -259,10 +260,10 @@ h1,h2,h3{letter-spacing:-.015em}
   <h2>Three things we would do</h2>
   <p class="lead">{{ data.uses_lead | escape }}</p>
   <table class="cmp">
-    <thead><tr><td></td><th scope="col">Today at {{ account.name | escape }}</th><th scope="col" class="after on">With {{ bname | escape }}</th></tr></thead>
+    <thead><tr><td></td><th scope="col">{{ uses_label }}{{ account.name | escape }}</th><th scope="col" class="after on">With {{ bname | escape }}</th></tr></thead>
     <tbody>
       {%- for u in data.uses %}
-      <tr><th scope="row">{{ u.title | escape }}</th><td class="today" data-col="Today at {{ account.name | escape }}">{{ u.today | escape }}</td><td class="after on" data-col="With {{ bname | escape }}">{{ u.after | escape }}</td></tr>
+      <tr><th scope="row">{{ u.title | escape }}</th><td class="today" data-col="{{ uses_label }}{{ account.name | escape }}">{{ u.today | escape }}</td><td class="after on" data-col="With {{ bname | escape }}">{{ u.after | escape }}</td></tr>
       {%- endfor %}
     </tbody>
   </table>

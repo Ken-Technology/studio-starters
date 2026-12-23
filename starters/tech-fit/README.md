@@ -5,7 +5,7 @@ One page per account on how your product plugs into the tools that account likel
 ## How it fills
 
 1. `catalog` (`dataset`): every row of your `integrations` dataset, up to 60, into `data.integrations`. No filter: the whole list is the catalog the page matches against and lists at the end.
-2. `site` and `careers` (`scrape.page`): the account's home page and `https://<domain>/careers` as text, into `data.site` and `data.careers`. The careers page may not exist; the page then says it guessed from the site only.
+2. `site` and `careers` (`scrape.page`): the account's home page and `https://<domain>/careers` as text, read fresh from the site, into `data.site` and `data.careers`. The careers page may not exist; the page then says it guessed from the site only.
 3. `guess` (`prompt`, needs `data.site`): lists at most 8 tools the pages name, each with a one-line clue quoting the page and where it was seen. A tool the pages do not name is left out: the prompt may not infer tools from the industry or size. Tools that are in your list are spelled the way your `tool` column spells them.
 4. `copy` (`prompt`, needs `data.tools`): the headline, the intro, one "what changes for your team" line per guessed tool that has a row in your list, and the closing. Facts about an integration come only from its row; facts about the account come only from the clue.
 5. `grade`: checks the copy for dashes, hype, placeholders and sign-offs, then a judge scores it for honesty (tools stay guesses), grounding (every integration claim is in its row), plain words and specificity. One retry.

@@ -12,6 +12,7 @@
 {%- if data.today.section_heading and data.today.section_heading != '' -%}{%- assign has_today_section = true -%}{%- endif -%}
 {%- if data.today.section_body and data.today.section_body != '' -%}{%- assign has_today_section = true -%}{%- endif -%}
 {%- assign old_len = data.today.headline | size -%}
+{%- assign old_copy = false -%}{%- if data.site.captured_at -%}{%- assign old_copy = true -%}{%- endif -%}
 <!doctype html>
 <html lang="en">
 <head>
@@ -158,7 +159,7 @@ body{margin:0;background:#e2e2e2;color:#6a2624;font-family:'{{ font_body }}',ui-
 <section data-section="intro" class="am-intro">
 <div class="am-board">
 <div class="am-tile am-tA"><h1>Your new homepage, sketched</h1></div>
-<div class="am-tile am-tB"><p class="am-old{% if old_len > 70 %} is-long{% endif %}">{{ data.today.headline | escape }}</p><p class="am-cap">Your headline on {{ account.domain | escape }} today</p></div>
+<div class="am-tile am-tB"><p class="am-old{% if old_len > 70 %} is-long{% endif %}">{{ data.today.headline | escape }}</p><p class="am-cap">Your headline on {{ account.domain | escape }}{% unless old_copy %} today{% endunless %}</p></div>
 <div class="am-tile am-tC"><p class="am-new">{{ data.sketch.headline | escape }}</p><p class="am-cap">The same line, sketched again</p></div>
 </div>
 <div class="am-stand">
@@ -168,7 +169,7 @@ body{margin:0;background:#e2e2e2;color:#6a2624;font-family:'{{ font_body }}',ui-
 <div><dt>Built from</dt><dd>{{ account.domain | escape }}<small>The hero and the {{ data.today.section_name | default: 'first' | escape }} section, copy only</small></dd></div>
 </dl>
 <div class="am-stand-text">
-<p class="am-lead">{% if person.first_name %}{{ person.first_name | escape }}, this{% else %}This{% endif %} is the top of {{ account.domain | escape }} as it reads today, next to the same two parts sketched again from the words and facts already on it. Nothing here is final, and every line can change.</p>
+<p class="am-lead">{% if person.first_name %}{{ person.first_name | escape }}, this{% else %}This{% endif %} is the top of {{ account.domain | escape }} {% unless old_copy %}as it reads today, {% endunless %}next to the same two parts sketched again from the words and facts already on it. Nothing here is final, and every line can change.</p>
 <p>{{ data.summary | escape }}</p>
 <p class="am-cap">Numbered marks on the sketch show what changed. The notes beside each part say why.</p>
 </div>
@@ -178,7 +179,7 @@ body{margin:0;background:#e2e2e2;color:#6a2624;font-family:'{{ font_body }}',ui-
 <section data-section="hero" class="am-part am-hero-part">
 <h2>The hero</h2>
 <div class="am-clip">
-<p class="am-cap">On {{ account.domain | escape }} today</p>
+<p class="am-cap">On {{ account.domain | escape }}{% unless old_copy %} today{% endunless %}</p>
 <h3>{{ data.today.headline | escape }}</h3>
 {%- if data.today.sub and data.today.sub != '' %}
 <p>{{ data.today.sub | escape | newline_to_br | strip_newlines | raw }}</p>
@@ -228,7 +229,7 @@ body{margin:0;background:#e2e2e2;color:#6a2624;font-family:'{{ font_body }}',ui-
 </div>
 </div>
 <div class="am-clip">
-<p class="am-cap">On {{ account.domain | escape }} today</p>
+<p class="am-cap">On {{ account.domain | escape }}{% unless old_copy %} today{% endunless %}</p>
 {%- if has_today_section %}
 {%- if data.today.section_heading and data.today.section_heading != '' %}
 <h3>{{ data.today.section_heading | escape }}</h3>
@@ -237,7 +238,7 @@ body{margin:0;background:#e2e2e2;color:#6a2624;font-family:'{{ font_body }}',ui-
 <p>{{ data.today.section_body | escape | newline_to_br | strip_newlines | raw }}</p>
 {%- endif %}
 {%- else %}
-<p class="am-note-none">No section like this on the page yet, so the sketch adds one.</p>
+<p class="am-note-none">We could not quote this part of the page word for word, so only the sketch is shown.</p>
 {%- endif %}
 </div>
 {%- if section_notes > 0 %}
@@ -266,7 +267,7 @@ body{margin:0;background:#e2e2e2;color:#6a2624;font-family:'{{ font_body }}',ui-
 <h3>How this was made</h3>
 <p>Every line in the sketch comes from the copy on {{ account.domain | escape }}. No customer names, numbers or claims were added.</p>
 <p>The layout is the same for every sketch we send: a hero with a headline, a line under it, a button, a proof line and a picture, then one section with three points. The point is the words, not the grid.</p>
-<p>The grey panels are your page as it reads today, copied word for word.</p>
+<p>The grey panels are your page{% unless old_copy %} as it reads today{% endunless %}, copied word for word.</p>
 </div>
 </div>
 <p class="am-foot">Sketched for {{ account.name | escape }} by {{ sender.name | default: 'our team' | escape }}{% if brand.name %} at {{ brand.name | escape }}{% endif %}. This is a private link.</p>

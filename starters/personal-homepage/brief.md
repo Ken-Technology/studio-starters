@@ -8,14 +8,14 @@ Someone on the team that would use the product, named in the "A page for" line a
 Book 20 minutes with the sender.
 ## Sections
 1. Hero - the headline for the account's industry, a two-sentence subhead, who the page is for and three facts we noticed on their site, each with a source
-2. Use cases - three rows set as "Today at [account]" against "With [sender]"
+2. Use cases - three rows set as "Today at [account]" against "With [sender]"; "Today" is left out when only an older copy of their site can be read
 3. Customer story - the closest customer story with a quote and a bar chart (hidden when no story matches)
 4. Rollout - a three-step plan that starts small
 5. Questions - a short FAQ
 6. Book a time - the sender's name and an inline booking calendar
 ## Variables and sources
-- `data.site`: `scrape.page` on `https://{{ account.domain }}` (markdown, up to 12,000 characters)
-- `data.careers`: `scrape.page` on `https://{{ account.domain }}/careers` (up to 6,000 characters)
+- `data.site`: `scrape.page` on `https://{{ account.domain }}` (markdown, up to 12,000 characters), read fresh from the site
+- `data.careers`: `scrape.page` on `https://{{ account.domain }}/careers` (up to 6,000 characters), read fresh from the site
 - `data.signals_raw`: bind from `account.signals`
 - `data.product`: Ken writes it (prompt step "product") from `knowledge.stable` and `brand.name`
 - `data.hero`, `data.noticed`, `data.uses_lead`, `data.uses`, `data.rollout_lead`, `data.rollout`, `data.faq`: Ken writes them (prompt step "write") from the site, the careers page, the news, `data.product`, the account facts, `person.first_name`, `person.title` and `sender.name`; the step needs `data.site`

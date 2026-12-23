@@ -227,7 +227,7 @@ body{font-size:18px}
 {%- endfor %}
 </ul>
 {%- elsif has_tool %}
-<p>Nothing on your site names the tool you use for this, so this page compares {{ us | escape }} with {{ them | escape }}.</p>
+<p>We could not tell from your site which tool you use for this, so this page compares {{ us | escape }} with {{ them | escape }}.</p>
 {%- else %}
 <p>We have not worked out which tool {{ account.name | escape }} uses today.</p>
 {%- endif %}

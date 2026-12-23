@@ -157,14 +157,14 @@
       "id": "site",
       "kind": "tool",
       "tool": "scrape.page",
-      "args": { "url": "https://{{ account.domain }}", "maxChars": 12000, "mode": "markdown" },
+      "args": { "url": "https://{{ account.domain }}", "maxChars": 12000, "mode": "markdown", "fresh": true },
       "to": "data.site"
     },
     {
       "id": "careers",
       "kind": "tool",
       "tool": "scrape.page",
-      "args": { "url": "https://{{ account.domain }}/careers", "maxChars": 6000, "mode": "markdown" },
+      "args": { "url": "https://{{ account.domain }}/careers", "maxChars": 6000, "mode": "markdown", "fresh": true },
       "to": "data.careers"
     },
     { "id": "signals", "kind": "bind", "from": "account.signals", "to": "data.signals_raw" },

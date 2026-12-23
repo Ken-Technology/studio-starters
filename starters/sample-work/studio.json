@@ -101,7 +101,7 @@
       "id": "site",
       "kind": "tool",
       "tool": "scrape.page",
-      "args": { "url": "https://{{ account.domain }}", "maxChars": 12000, "mode": "markdown" },
+      "args": { "url": "https://{{ account.domain }}", "maxChars": 12000, "mode": "markdown", "fresh": true },
       "to": "data.site"
     },
     {

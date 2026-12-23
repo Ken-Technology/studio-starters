@@ -1,11 +1,11 @@
 {
-  "description": "A redesign of one account's homepage hero and one section, written from their own copy and shown next to what their page says today.",
+  "description": "A redesign of one account's homepage hero and one section, written from their own copy and shown next to the original.",
   "category": "partners",
   "tags": ["agency", "homepage", "redesign", "website copy", "mockup"],
   "featured": false,
   "needs": [],
-  "version": "1.1.1",
-  "updatedAt": "2026-11-01",
+  "version": "1.2.0",
+  "updatedAt": "2026-12-23",
   "samples": [
     { "id": "marlow", "label": "Marlow Fastening" },
     { "id": "bellhaven-shared", "label": "Shared link (no person)" },

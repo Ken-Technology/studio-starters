@@ -169,6 +169,12 @@
         "data.signals",
         "data.note"
       ],
+      "inputs": [
+        "data.raw_signals",
+        "data.careers",
+        "account.dossier.summary",
+        "account.dossier.why_now"
+      ],
       "retries": 1,
       "pass_score": 7.5,
       "checks": {

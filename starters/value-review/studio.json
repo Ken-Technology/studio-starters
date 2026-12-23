@@ -211,6 +211,9 @@
         "data.plan",
         "data.next_note"
       ],
+      "inputs": [
+        "data.rows"
+      ],
       "retries": 1,
       "pass_score": 8,
       "checks": {

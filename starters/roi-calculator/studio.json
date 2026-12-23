@@ -131,6 +131,9 @@
         "data.tool_spend",
         "data.reasons"
       ],
+      "inputs": [
+        "account.dossier.summary"
+      ],
       "retries": 1,
       "pass_score": 7.5,
       "checks": {

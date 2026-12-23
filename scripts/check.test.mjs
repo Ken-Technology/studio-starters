@@ -475,6 +475,29 @@ test('a prompt or grade step with a model Kenso does not accept fails', () => {
   assert.match(bad.out, /\(judge\): model "strong" is not one Kenso accepts/);
 });
 
+// --- the sources a grade step checks against -------------------------------------------------
+
+test('a grade step names its sources in inputs, and checks quotes and numbers against them', () => {
+  const grade = (fields) => beforeIndex((m) => {
+    m.slots.properties.site = { type: 'object' };
+    m.slots.properties.quote = { type: 'string' };
+    m.recipe.push({ id: 'site', kind: 'tool', tool: 'scrape.page', args: { url: 'https://{{ account.domain }}' }, to: 'data.site' });
+    m.recipe.push({ id: 'write', kind: 'prompt', prompt: 'Quote one line.', inputs: ['data.site'], to: 'data.quote' });
+    m.recipe.push({ id: 'judge', kind: 'grade', rubric: 'Is data.quote in data.site?', on: ['data.quote'], ...fields });
+  });
+  const ok = checkLibrary(() => {}, grade({ inputs: ['data.site', 'account.dossier.summary'], checks: { quotes: ['quote'], numbers: ['quote'] } }));
+  assert.equal(ok.status, 0, ok.out);
+  for (const [fields, message] of [
+    [{ inputs: ['data.page'] }, /\(judge\): input "data\.page" is not filled by an earlier step/],
+    [{ checks: { quotes: ['quote'] } }, /\(judge\): checks\.quotes has no source to check against/],
+    [{ inputs: ['data.site'], checks: { numbers: true } }, /\(judge\): checks\.numbers is at most 50 field names/],
+  ]) {
+    const bad = checkLibrary(() => {}, grade(fields));
+    assert.equal(bad.status, 1, bad.out);
+    assert.match(bad.out, message);
+  }
+});
+
 // --- account.signals on the page -------------------------------------------------------------
 
 const editFile = (name, find, replace) => (bundle) => {

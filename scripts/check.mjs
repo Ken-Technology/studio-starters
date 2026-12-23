@@ -33,7 +33,7 @@ const STEP_FIELDS = {
   bind: { required: ['from', 'to'], optional: [] },
   tool: { required: ['tool', 'to'], optional: ['args', 'requires'] },
   prompt: { required: ['prompt', 'to'], optional: ['inputs', 'model', 'requires'] },
-  grade: { required: ['rubric', 'on'], optional: ['retries', 'pass_score', 'model', 'requires', 'checks'] },
+  grade: { required: ['rubric', 'on'], optional: ['inputs', 'retries', 'pass_score', 'model', 'requires', 'checks'] },
   webhook: { required: ['url', 'to'], optional: ['headers', 'timeout_s', 'requires'] },
   dataset: { required: ['dataset', 'to'], optional: ['where', 'limit', 'requires'] },
 };
@@ -41,6 +41,8 @@ const STEP_FIELDS = {
 const MODELS = ['cheap', 'glm-5.3-flash', 'qwen3.7-flash', 'deepseek-v4-flash', 'kimi-k2.6', 'claude-sonnet-5.6', 'grok-4.7'];
 // A grade step's `checks` (ken-backend recipe-grade-checks): string rules Kenso runs on the graded slots before the judge.
 const GRADE_CHECKS = ['no_placeholders', 'no_dashes', 'no_prices', 'no_test_noun', 'no_real_emphasis', 'no_signoff'];
+// The two checks that name fields to hold against the step's `inputs`: the text is word for word there, its figures are there.
+const GRADE_SOURCE_CHECKS = ['quotes', 'numbers'];
 const KIT = ['ken/cta', 'ken/chart', 'ken/booking', 'ken/form'];
 // The Studio validator's script sources (csp.scriptSources in ken-backend Ken.Redirector.Edge/src/studio/policy.json),
 // matched the way CSP matches them: a source ending in '/' is a path prefix, any other source is one exact URL.
@@ -620,7 +622,7 @@ function checkBundle(slug, indexEntry) {
     if (step.kind === 'bind' && !BIND_FROM.some((p) => String(step.from).startsWith(p))) err('studio.json', `${where}: bind from must start with ${BIND_FROM.join(', ')}`);
     if (step.kind === 'bind' && String(step.from).startsWith('defaults.') && defaultsProblem(step.from)) err('studio.json', `${where}: bind from ${defaultsProblem(step.from)}`);
     // Knowledge is two lists of {citationId, kind, title, text}; a prompt pulls named fields out of them.
-    for (const ref of [step.kind === 'bind' ? step.from : null, ...(step.kind === 'prompt' ? step.inputs ?? [] : [])]) {
+    for (const ref of [step.kind === 'bind' ? step.from : null, ...(['prompt', 'grade'].includes(step.kind) ? step.inputs ?? [] : [])]) {
       if (/^knowledge\./.test(String(ref)) && !/^knowledge\.(stable|scoped)$/.test(ref)) warn('studio.json', `${where}: "${ref}" is not Knowledge; it holds only knowledge.stable and knowledge.scoped, so extract fields with a prompt over them`);
     }
     if (step.kind === 'tool' && !TOOLS.includes(step.tool)) err('studio.json', `${where}: tool must be one of ${TOOLS.join(', ')}`);
@@ -638,7 +640,7 @@ function checkBundle(slug, indexEntry) {
       }
     }
     if (['prompt', 'grade'].includes(step.kind) && 'model' in step && !MODELS.includes(step.model)) err('studio.json', `${where}: model "${step.model}" is not one Kenso accepts, so the step fails; use one of ${MODELS.join(', ')}, or leave it out for cheap`);
-    if (step.kind === 'prompt') {
+    if (['prompt', 'grade'].includes(step.kind)) {
       for (const input of step.inputs ?? []) {
         const s = slotOf(input);
         const root = String(input).split('.')[0];
@@ -648,6 +650,8 @@ function checkBundle(slug, indexEntry) {
           if (problem) err('studio.json', `${where}: input ${problem}`);
         } else if (!s && !KEN_ROOTS.includes(root) && !String(input).startsWith('knowledge.')) err('studio.json', `${where}: input "${input}" is not a Kenso variable, knowledge.*, defaults.<slot> or data.<slot>`);
       }
+    }
+    if (step.kind === 'prompt') {
       if ((step.to && (Array.isArray(step.to) ? step.to : [step.to]).some((t) => !slotOf(t)))) err('studio.json', `${where}: prompt writes only data.*`);
     }
     if (step.kind === 'grade') {
@@ -661,7 +665,10 @@ function checkBundle(slug, indexEntry) {
         else {
           for (const [k, v] of Object.entries(c)) {
             if (k === 'banned') { if (!words(v, 100, 80)) err('studio.json', `${where}: checks.banned is at most 100 words or phrases of at most 80 characters`); }
-            else if (k === 'skip') { if (!words(v, 50, Infinity)) err('studio.json', `${where}: checks.skip is at most 50 field names`); }
+            else if (k === 'skip' || GRADE_SOURCE_CHECKS.includes(k)) {
+              if (!words(v, 50, Infinity)) err('studio.json', `${where}: checks.${k} is at most 50 field names`);
+              else if (k !== 'skip' && v.length && !step.inputs?.length) err('studio.json', `${where}: checks.${k} has no source to check against; name the sources in the step's inputs`);
+            }
             else if (!GRADE_CHECKS.includes(k)) err('studio.json', `${where}: checks.${k} is not a check`);
             else if (typeof v !== 'boolean') err('studio.json', `${where}: checks.${k} must be true or false`);
           }

@@ -89,6 +89,7 @@
       "id": "grade",
       "kind": "grade",
       "on": ["data.summary", "data.today", "data.sketch", "data.notes"],
+      "inputs": ["data.site", "account.dossier.summary"],
       "retries": 2,
       "pass_score": 7.5,
       "requires": ["data.sketch"],
@@ -97,7 +98,8 @@
         "no_placeholders": true,
         "no_prices": true,
         "no_dashes": true,
-        "no_real_emphasis": true
+        "no_real_emphasis": true,
+        "quotes": ["today"]
       },
       "rubric": "Grade the homepage sketch for {{ account.name }} ({{ account.domain }}) the way their head of marketing would read it next to their own homepage. 10 is copy they could put live this week.\nScore 0 to 10 on each check:\n- verbatim: every string in data.today appears word for word in data.site, with at most an em dash or en dash turned into a comma. A paraphrase, a summary or a changed word scores 0.\n- true: every fact in data.sketch and data.notes (a place, a count, a year, a customer, a feature, a named thing) is in data.site or in the account notes. One fact that is not there is an automatic fail.\n- specific: data.sketch.headline says what {{ account.name }} does and for whom, in words that could not sit on a competitor's site unchanged. data.sketch.proof, when present, is a fact from the site and not a claim.\n- clearer: each part of data.sketch says its thing in fewer words than the matching part of data.today, or the same number and easier to read in one pass. data.sketch.cta is 2 to 4 words that name what happens next.\n- notes: each note in data.notes says what the reader gets, not what the writer did, and its on key matches the part it talks about. No two notes share an on key.\n- plain: no hype words, no exclamation marks, headings in sentence case, nothing a person would not say out loud.\nAutomatic fail: an em dash or en dash, an email address or phone number, a placeholder like [company] or lorem ipsum, or a fact that is not on their site.\nThe overall score is the lowest check. Pass at 7.5 or higher with no automatic fail. On a fail, name the key, name the check and quote the words to change."
     }

@@ -61,7 +61,7 @@ p{margin:0}
 <section data-section="hero" class="rc-hero">
 <h1>A readiness checklist for {{ account.name | escape }}</h1>
 <p>Hi {{ person.first_name | default: 'there' | escape }}, I'm putting together a short checklist for {{ account.name | escape }}: what is already in place, what is not, and which gaps to close first. You tick the boxes, the page keeps the score.</p>
-<p>The list isn't on this page yet. This link stays the same, so check back later today.</p>
+<p>The list isn't on this page yet. This link stays the same, and you can book 20 minutes below to go through it now.</p>
 <p class="rc-by">{% if person.first_name %}For {{ person.first_name | escape }} at {{ account.name | escape }}{% else %}For the team at {{ account.name | escape }}{% endif %}</p>
 <ul class="rc-rows" aria-hidden="true">
 <li><i></i>The first thing to have in place</li>

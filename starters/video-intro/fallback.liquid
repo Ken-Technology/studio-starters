@@ -79,7 +79,7 @@ body{margin:0;background:#e3e2da;color:#161c1a;font-family:'{{ font_body }}',ui-
 <p class="vp-who"><b>{{ sender_name | escape }}</b>{% if sender.title %}, {{ sender.title | escape }}{% if brand.name %} at {{ brand.name | escape }}{% endif %}{% elsif brand.name %}, {{ brand.name | escape }}{% endif %}<span>{% if first_name != '' %}For {{ first_name | escape }}{% if person.title %}, {{ person.title | escape }}{% endif %} at {{ account.name | escape }}{% else %}For the team at {{ account.name | escape }}{% endif %}</span></p>
 <div>
 <p class="vp-intro">Hi {{ first_name | default: 'there' | escape }}, I am putting together a short page for {{ account.name | escape }}: a video from me, three things I looked at about {{ account.name | escape }}, and what I would do about each one.</p>
-<p class="vp-intro">It is not on this page yet. The link stays the same, so check back later today.</p>
+<p class="vp-intro">It is not on this page yet. The link stays the same, and you can pick a time below to talk now.</p>
 </div>
 </div>
 </div>

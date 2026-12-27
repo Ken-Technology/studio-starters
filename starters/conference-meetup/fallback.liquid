@@ -56,9 +56,9 @@ h2{font-size:clamp(1.75rem,1.3rem + 1.6vw,2.5rem)}
 {%- if brand.logo_url %}<img src="{{ brand.logo_url | escape }}" alt="{{ company | escape }}">{% else %}<span class="co">{{ company | escape }}</span>{% endif %}
 <p>{% if person.first_name %}For <b>{{ person.first_name | escape }} {{ person.last_name | escape }}</b> at {{ account.name | escape }}{% else %}For the team at <b>{{ account.name | escape }}</b>{% endif %}</p>
 </header>
-<p class="soon" aria-hidden="true">Booth soon</p>
+<p class="soon" aria-hidden="true">Not yet</p>
 <h1>See you at the show</h1>
-<p class="dek">Hi {{ person.first_name | default: 'there' | escape }}, this page will show where {{ company | escape }} is at the show, when the team is at the booth, and the side events worth going to. It is not ready yet. The link stays the same, so check back shortly.</p>
+<p class="dek">Hi {{ person.first_name | default: 'there' | escape }}, this page will show where {{ company | escape }} is at the show, when the team is at the booth, and the side events worth going to. It is not ready yet. The link stays the same, and you can already pick a time below.</p>
 </section>
 <section data-section="meet" class="meet">
 <h2>Rather pick a time now?</h2>

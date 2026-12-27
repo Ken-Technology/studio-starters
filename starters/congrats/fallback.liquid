@@ -50,7 +50,7 @@ h1,h2{font-family:var(--fh);font-weight:600;margin:0;line-height:1.05;letter-spa
 </header>
 <section data-section="occasion" class="front">
 <h1>A note for {{ account.name | escape }}</h1>
-<p>{% if person.first_name %}{{ person.first_name | escape }}, I{% else %}I{% endif %} am writing you a short note with one idea for the next 90 days at {{ account.name | escape }}. It is not on this page yet. The link stays the same, so check back later today.</p>
+<p>{% if person.first_name %}{{ person.first_name | escape }}, I{% else %}I{% endif %} am writing you a short note with one idea for the next 90 days at {{ account.name | escape }}. It is not on this page yet, and the link stays the same.</p>
 </section>
 <section data-section="next" class="next">
 <p>If you would rather hear it now, I have 15 minutes whenever suits you.</p>

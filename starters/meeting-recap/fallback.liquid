@@ -59,7 +59,7 @@ h1,h2{font-family:var(--fh);font-weight:var(--hw);text-transform:var(--hc);margi
 </section>
 <section data-section="note" class="note">
 <h2 class="hi">{% if person.first_name %}{{ person.first_name | escape }},{% else %}Hello,{% endif %}</h2>
-<p class="letter">Thanks for the time. I am writing up what we covered, what we agreed and who does what next. This page fills in as soon as my notes are in, and the link stays the same, so check back later today.</p>
+<p class="letter">Thanks for the time. I am writing up what we covered, what we agreed and who does what next. The recap is not on this page yet. The link stays the same, and you can book the next call below.</p>
 <p class="sig"><b>{{ sender.name | default: 'Our team' | escape }}</b>{% if sender.title %}<span>{{ sender.title | escape }}{% if brand.name %}, {{ brand.name | escape }}{% endif %}</span>{% elsif brand.name %}<span>{{ brand.name | escape }}</span>{% endif %}</p>
 </section>
 </div>

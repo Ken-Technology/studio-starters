@@ -4,8 +4,8 @@
   "tags": ["recap", "call notes", "next steps", "follow up", "deal"],
   "featured": false,
   "needs": ["knowledge"],
-  "version": "1.1.1",
-  "updatedAt": "2026-11-01",
+  "version": "1.1.2",
+  "updatedAt": "2026-12-28",
   "samples": [
     { "id": "marlowe-finch", "label": "Marlowe & Finch" },
     { "id": "pinecrest-shared", "label": "Shared link (no person)" },

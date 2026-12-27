@@ -44,7 +44,7 @@
       "format": "page",
       "description": "Scrapes an account's site, lists what gets in a buyer's way, and rewrites three pieces of copy. A grader checks the rewrites before the page goes out.",
       "showcases": ["tool", "scrape.page", "prompt", "grade"],
-      "version": "1.1.1"
+      "version": "1.1.2"
     },
     {
       "slug": "event-invite",
@@ -62,7 +62,7 @@
       "format": "page",
       "description": "Picks the customer story closest to each account from a CSV of your case studies and retells it for them.",
       "showcases": ["dataset", "prompt", "ken/cta"],
-      "version": "1.0.4"
+      "version": "1.0.5"
     },
     {
       "slug": "role-pitch",
@@ -148,8 +148,8 @@
       ],
       "featured": false,
       "needs": [],
-      "version": "1.1.1",
-      "updatedAt": "2026-11-01",
+      "version": "1.1.2",
+      "updatedAt": "2026-12-28",
       "samples": [
         {
           "id": "tollgate",
@@ -192,8 +192,8 @@
       "needs": [
         "dataset"
       ],
-      "version": "1.1.1",
-      "updatedAt": "2026-11-01",
+      "version": "1.1.2",
+      "updatedAt": "2026-12-28",
       "samples": [
         {
           "id": "alder-ridge",
@@ -273,8 +273,8 @@
       "needs": [
         "dataset"
       ],
-      "version": "1.2.0",
-      "updatedAt": "2026-12-23",
+      "version": "1.2.1",
+      "updatedAt": "2026-12-28",
       "samples": [
         {
           "id": "cobble-hill",
@@ -318,8 +318,8 @@
       ],
       "featured": false,
       "needs": [],
-      "version": "1.1.1",
-      "updatedAt": "2026-11-01",
+      "version": "1.1.2",
+      "updatedAt": "2026-12-28",
       "samples": [
         {
           "id": "marrow",
@@ -361,8 +361,8 @@
       ],
       "featured": false,
       "needs": [],
-      "version": "1.1.1",
-      "updatedAt": "2026-11-01",
+      "version": "1.1.2",
+      "updatedAt": "2026-12-28",
       "samples": [
         {
           "id": "kessler-foods",
@@ -404,8 +404,8 @@
       ],
       "featured": false,
       "needs": [],
-      "version": "1.1.1",
-      "updatedAt": "2026-11-01",
+      "version": "1.1.2",
+      "updatedAt": "2026-12-28",
       "samples": [
         {
           "id": "larkspur",
@@ -491,8 +491,8 @@
       "needs": [
         "video"
       ],
-      "version": "1.1.1",
-      "updatedAt": "2026-11-01",
+      "version": "1.1.2",
+      "updatedAt": "2026-12-28",
       "samples": [
         {
           "id": "brightwave",
@@ -578,8 +578,8 @@
       ],
       "featured": false,
       "needs": [],
-      "version": "1.1.1",
-      "updatedAt": "2026-11-01",
+      "version": "1.1.2",
+      "updatedAt": "2026-12-28",
       "samples": [
         {
           "id": "juniper-dental",
@@ -709,8 +709,8 @@
       "needs": [
         "knowledge"
       ],
-      "version": "1.1.1",
-      "updatedAt": "2026-11-01",
+      "version": "1.1.2",
+      "updatedAt": "2026-12-28",
       "samples": [
         {
           "id": "marlowe-finch",
@@ -752,8 +752,8 @@
       ],
       "featured": false,
       "needs": [],
-      "version": "1.1.1",
-      "updatedAt": "2026-11-01",
+      "version": "1.1.2",
+      "updatedAt": "2026-12-28",
       "samples": [
         {
           "id": "coastline",
@@ -800,8 +800,8 @@
       "needs": [
         "knowledge"
       ],
-      "version": "1.1.1",
-      "updatedAt": "2026-11-01",
+      "version": "1.1.2",
+      "updatedAt": "2026-12-28",
       "samples": [
         {
           "id": "ledgerline",
@@ -885,8 +885,8 @@
       ],
       "featured": false,
       "needs": [],
-      "version": "1.1.1",
-      "updatedAt": "2026-11-01",
+      "version": "1.1.2",
+      "updatedAt": "2026-12-28",
       "samples": [
         {
           "id": "alder-mechanical",
@@ -970,8 +970,8 @@
       "needs": [
         "knowledge"
       ],
-      "version": "1.1.1",
-      "updatedAt": "2026-11-01",
+      "version": "1.1.2",
+      "updatedAt": "2026-12-28",
       "samples": [
         {
           "id": "fernhill",
@@ -1186,8 +1186,8 @@
       "needs": [
         "dataset"
       ],
-      "version": "1.2.0",
-      "updatedAt": "2026-12-23",
+      "version": "1.2.1",
+      "updatedAt": "2026-12-28",
       "samples": [
         {
           "id": "alder-ridge",
@@ -1318,8 +1318,8 @@
       "needs": [
         "video"
       ],
-      "version": "1.1.1",
-      "updatedAt": "2026-11-01",
+      "version": "1.1.2",
+      "updatedAt": "2026-12-28",
       "samples": [
         {
           "id": "orchard-mechanical",
@@ -1403,8 +1403,8 @@
       ],
       "featured": false,
       "needs": [],
-      "version": "1.1.1",
-      "updatedAt": "2026-11-01",
+      "version": "1.1.2",
+      "updatedAt": "2026-12-28",
       "samples": [
         {
           "id": "bramblewood",

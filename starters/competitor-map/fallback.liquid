@@ -94,7 +94,7 @@ body{font-size:18px}
 <div>
 <h1>A map of the companies that sell what {{ account.name | escape }} sells</h1>
 <p class="intro">Hi {{ person.first_name | default: 'there' | escape }}, I am placing {{ account.name | escape }} and about six of its competitors on one map: two axes, one line on how each company sells, and the space on the map nobody has taken yet.</p>
-<p class="intro">The map is not on this page yet. The link stays the same, so check back later today.</p>
+<p class="intro">The map is not on this page yet. The link stays the same, and you can book a time below to walk through it now.</p>
 <p class="for">{% if person.first_name %}For <b>{{ person.first_name | escape }}</b> at <b>{{ account.name | escape }}</b>{% else %}For <b>{{ account.name | escape }}</b>{% endif %}</p>
 </div>
 <div class="sheet" aria-hidden="true">

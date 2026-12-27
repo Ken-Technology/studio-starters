@@ -91,7 +91,7 @@ h1{font-family:var(--fh);font-weight:800;font-stretch:var(--wide);text-transform
 </div>
 <div class="f-3 frame band">
 <p class="lead">Hi {{ first | default: 'there' | escape }}, I am putting together an invitation for you to be a guest on our show: the angle I would propose for a conversation about {{ account.name | escape }}, and the first questions I would ask.</p>
-<p>It is not on this page yet. The link stays the same, so check back later today.</p>
+<p>It is not on this page yet. The link stays the same, and you can pick a time below or reply to my email.</p>
 <div class="act">
 {% render 'ken/cta', label: 'Pick a time', kind: 'booking', id: 'book', color: accent %}
 <p class="or">or reply to my email with a week that works</p>

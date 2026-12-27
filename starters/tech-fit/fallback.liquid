@@ -90,7 +90,7 @@ body{font-size:19px}
 </header>
 <section data-section="hero" class="hero">
 <h1>How {{ us | escape }} fits the tools {{ account.name | escape }} runs</h1>
-<p class="intro">Hi {{ person.first_name | default: 'there' | escape }}. I am reading {{ account.domain | escape }} and its careers page to guess which tools your team already runs, and matching each one to the integrations {{ us | escape }} has today. The list is not on this page yet. This link stays the same, so check back later today.</p>
+<p class="intro">Hi {{ person.first_name | default: 'there' | escape }}. I am reading {{ account.domain | escape }} and its careers page to guess which tools your team already runs, and matching each one to the integrations {{ us | escape }} has today. The list is not on this page yet. This link stays the same, and you can book 20 minutes below to tell me your stack.</p>
 <p class="for">{% if person.first_name %}Prepared for <b>{{ person.first_name | escape }} {{ person.last_name | escape }}</b>, {{ account.name | escape }}{% else %}Prepared for <b>{{ account.name | escape }}</b>{% endif %}</p>
 <ol class="line" aria-label="Your stack, still being worked out">
 <li class="stop us"><span class="nm">{{ us | escape }}</span></li>
